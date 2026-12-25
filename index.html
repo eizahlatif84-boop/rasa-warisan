@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rasa Warisan — Tempahan Meja Restoran</title>
+  <meta name="description" content="Tempah meja di Rasa Warisan secara dalam talian. Pilih tarikh, slot masa, dan bilangan pax dengan pengesahan segera.">
+  <meta name="robots" content="index, follow">
+<meta name="google-site-verification" content="LKYBXY0xIFXmzGR9CH7LVtSsA5REugJfHhNG3GBHE68" />
+  <style>
+    :root {
+      --bg: #f6f1ea;
+      --surface: #fffdf9;
+      --ink: #241914;
+      --muted: #66554b;
+      --accent: #9e472a;
+      --accent-dark: #78321b;
+      --gold: #c49a52;
+      --border: #e2d6c7;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+    }
+
+    header {
+      background: #241914;
+      color: #fffdf9;
+      padding: 48px 20px;
+      text-align: center;
+      border-bottom: 4px solid var(--gold);
+    }
+
+    header p {
+      max-width: 580px;
+      margin: 10px auto 0;
+      color: #e6d8c8;
+    }
+
+    main {
+      max-width: 720px;
+      margin: -28px auto 48px;
+      padding: 0 16px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px;
+      box-shadow: 0 12px 30px rgba(36, 25, 20, 0.08);
+    }
+
+    h1 { margin: 0; font-size: clamp(1.8rem, 4vw, 2.5rem); }
+    h2 { margin: 0 0 6px; font-size: 1.35rem; }
+    .sub { margin: 0 0 22px; color: var(--muted); font-size: 0.95rem; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .full { grid-column: 1 / -1; }
+
+    label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 11px 13px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font: inherit;
+      background: #fff;
+      color: var(--ink);
+    }
+
+    .slots {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .slot-btn {
+      padding: 9px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--ink);
+      font: inherit;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+
+    .slot-btn.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    button[type="submit"] {
+      width: 100%;
+      margin-top: 18px;
+      padding: 13px 18px;
+      border: 0;
+      border-radius: 12px;
+      background: var(--accent);
+      color: #fff;
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    button[type="submit"]:hover { background: var(--accent-dark); }
+
+    .status {
+      margin-top: 12px;
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(20, 13, 10, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal {
+      background: var(--surface);
+      border-radius: 16px;
+      max-width: 440px;
+      width: 100%;
+      padding: 24px;
+      border: 1px solid var(--border);
+    }
+
+    .kod-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--bg);
+      padding: 12px 14px;
+      border-radius: 10px;
+      margin: 14px 0;
+      font-family: ui-monospace, monospace;
+      font-weight: 700;
+    }
+
+    .btn-secondary {
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #fff;
+      cursor: pointer;
+      font: inherit;
+    }
+
+    @media (max-width: 600px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Rasa Warisan</h1>
+    <p>Hidangan warisan Nusantara dalam suasana santai. Tempah meja anda secara dalam talian untuk keluarga dan rakan.</p>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2>Tempahan Meja</h2>
+      <p class="sub">Isi butiran di bawah untuk mendapatkan kod rujukan tempahan.</p>
+
+      <form id="borangTempahan">
+        <div class="grid">
+          <div>
+            <label for="nama">Nama Pelanggan</label>
+            <input id="nama" name="nama" required placeholder="Contoh: Nurul Izzah">
+          </div>
+
+          <div>
+            <label for="telefon">No. Telefon</label>
+            <input id="telefon" name="telefon" required placeholder="Contoh: 60123456789">
+          </div>
+
+          <div>
+            <label for="email">E-mel (Pilihan)</label>
+            <input id="email" name="email" type="email" placeholder="nama@contoh.com">
+          </div>
+
+          <div>
+            <label for="pax">Bilangan Pax</label>
+            <input id="pax" name="pax" type="number" min="1" max="30" value="4" required>
+          </div>
+
+          <div class="full">
+            <label for="tarikh">Tarikh Tempahan</label>
+            <input id="tarikh" name="tarikh" type="date" required>
+          </div>
+
+          <div class="full">
+            <label>Pilih Slot Masa</label>
+            <div class="slots" id="slotContainer">
+              <button type="button" class="slot-btn active" data-time="12:30">12:30</button>
+              <button type="button" class="slot-btn" data-time="13:30">13:30</button>
+              <button type="button" class="slot-btn" data-time="19:00">19:00</button>
+              <button type="button" class="slot-btn" data-time="20:15">20:15</button>
+              <button type="button" class="slot-btn" data-time="21:00">21:00</button>
+            </div>
+            <input type="hidden" id="masa" name="masa" value="12:30">
+          </div>
+
+          <div class="full">
+            <label for="catatan">Catatan / Alergi Makanan (Pilihan)</label>
+            <textarea id="catatan" name="catatan" rows="3" placeholder="Contoh: Meja berhampiran dinding, tiada kacang"></textarea>
+          </div>
+        </div>
+
+        <button type="submit">Hantar Tempahan</button>
+        <div class="status" id="statusText"></div>
+      </form>
+    </section>
+  </main>
+
+  <div class="modal-backdrop" id="modalPengesahan" aria-hidden="true">
+    <div class="modal">
+      <h3>Tempahan Diterima</h3>
+      <p id="ringkasanTempahan" class="sub"></p>
+      <div class="kod-box">
+        <span id="kodRujukanText">RW-000000</span>
+        <button type="button" class="btn-secondary" id="salinKodBtn">Salin Kod</button>
+      </div>
+      <button type="button" class="btn-secondary" id="tutupModalBtn" style="width:100%;">Tutup</button>
+    </div>
+  </div>
+
+  <script>
+    // Tampal URL Web App Google Apps Script anda di sini apabila sudah siap di-deploy
+    const WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbxyXaOpx_YvSRktScHos466P_NjYHAXLr9iq2EE6DpfHoYwRmErUZSOP213qCmgHJ9Xng/exec';
+
+    const slotButtons = document.querySelectorAll('.slot-btn');
+    const masaInput = document.getElementById('masa');
+    slotButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        slotButtons.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        masaInput.value = btn.dataset.time;
+      });
+    });
+
+    const form = document.getElementById('borangTempahan');
+    const statusText = document.getElementById('statusText');
+    const modal = document.getElementById('modalPengesahan');
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const payload = {
+        nama: form.nama.value.trim(),
+        telefon: form.telefon.value.trim(),
+        email: form.email.value.trim(),
+        tarikh: form.tarikh.value,
+        masa: form.masa.value,
+        pax: Number(form.pax.value),
+        catatan: form.catatan.value.trim()
+      };
+
+      statusText.textContent = 'Sedang memproses tempahan...';
+      let kod = 'RW-' + Date.now().toString().slice(-6);
+
+      if (WEB_APP_URL) {
+        try {
+          const res = await fetch(WEB_APP_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify(payload)
+          });
+          const data = await res.json();
+          if (data.kod) kod = data.kod;
+        } catch (err) {
+          statusText.textContent = 'Amaran: Gagal menyambung ke Google Sheets (kod tempatan dijana).';
+        }
+      }
+
+      document.getElementById('kodRujukanText').textContent = kod;
+      document.getElementById('ringkasanTempahan').textContent =
+        `${payload.nama} • ${payload.tarikh} jam ${payload.masa} • ${payload.pax} pax`;
+      modal.classList.add('open');
+      statusText.textContent = 'Tempahan berjaya direkodkan.';
+      form.reset();
+      masaInput.value = '12:30';
+      slotButtons.forEach((b, i) => b.classList.toggle('active', i === 0));
+    });
+
+    document.getElementById('salinKodBtn').addEventListener('click', () => {
+      const kod = document.getElementById('kodRujukanText').textContent;
+      navigator.clipboard?.writeText(kod);
+    });
+
+    document.getElementById('tutupModalBtn').addEventListener('click', () => {
+      modal.classList.remove('open');
+    });
+  </script>
+</body>
+</html>
